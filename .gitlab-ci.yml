@@ -1,0 +1,33 @@
+# Copyright 2017 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
+image: python:3.5
+
+stages:
+- test
+- deploy
+
+before_script:
+  - pip3 install -q -r requirements.txt
+
+tests:
+  stage: test
+  script:
+    - pip3 list
+    - coverage run -m unittest discover
+    - coverage report -m
+    - coverage html
+  artifacts:
+    paths:
+      - htmlcov/
+
+pages:
+  stage: deploy
+  dependencies:
+    - tests
+  script:
+    - mv htmlcov/ public/
+  artifacts:
+    paths:
+      - public
+    expire_in: 30 days
+  only:
+   - master

@@ -1,0 +1,9 @@
+# Copyright 2017 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
+# List of CashMe dependencies
+
+# Software
+
+
+# Dev
+pytest==3.4.0
+coverage==4.5.1

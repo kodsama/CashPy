@@ -1,0 +1,4 @@
+[MESSAGES CONTROL]
+# C0103 Invalid variable name
+# C0111 Missing method doctring
+disable=C0103, C0111
