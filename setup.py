@@ -23,8 +23,8 @@ setup(
     install_requires=[],
     extras_require={
         'dev': [
-            'pytest>=3.1.1',
-            'coverage>=4.4.1'
+            'pytest>=3.6.3',
+            'coverage>=4.5.1'
             ]
         },
     description=DESCRIPTION,

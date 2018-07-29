@@ -1,0 +1,42 @@
+Create a bank
+---
+tags:
+  - banks
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: The bank name.
+          default: Intergalatic credit confederation
+        number:
+          type: string
+          description: The bank number
+          default: NCC-1701
+        icon:
+          type: string
+          description: The bank icon path
+          default: /somewhere/here
+      example:
+        name: Intergalatic credit confederation
+        icon: /somewhere/here
+        number: NCC-1701
+description: The bank information
+responses:
+  200:
+    description: The bank was successfully created
+    schema:
+      example:
+        bank:
+          name: Intergalatic credit confederation
+          icon: /somewhere/here
+          number: NCC-1701
+          id: 1

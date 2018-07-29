@@ -1,0 +1,64 @@
+version: '3'
+
+networks:
+  dbnet:
+    driver: bridge
+  default:
+    driver: bridge
+
+volumes:
+  postgresql_data: {}
+  postgresql_test_data: {}
+
+services:
+  database:
+    build: database
+    image: registry.gitlab.com/maralafris/cashpy/database
+    environment:
+      APPLICATION_DB_CONTAINER: db
+      APPLICATION_POSTGRES_HOST: db
+      DEBUG: ${DEBUG}
+    working_dir: /mnt
+    volumes:
+      - .:/mnt
+    networks:
+      - default
+      - dbnet
+    ports:
+      - '3000:3000'
+    depends_on:
+      - db
+    command: python database/server.py
+
+  db:
+    image: postgres:latest
+    volumes:
+      - postgresql_data:/var/lib/postgresql/data
+    networks:
+      - dbnet
+    ports:
+      - '5432:5432'
+
+  test_database:
+    build: database/tests
+    image: registry.gitlab.com/maralafris/cashpy/test_database
+    environment:
+      APPLICATION_DB_CONTAINER: testdb
+    working_dir: /mnt
+    volumes:
+      - .:/mnt
+    depends_on:
+      - testdb
+    networks:
+      - default
+      - dbnet
+    command: python -m pytest --cov=database --cov-report term --cov-report html:htmlcov database/tests/
+
+  testdb:
+    image: postgres:latest
+    volumes:
+      - postgresql_test_data:/var/lib/postgresql/data
+    networks:
+      - dbnet
+    ports:
+      - '5432:5432'
