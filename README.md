@@ -1,4 +1,5 @@
-#CashMe
+# CashPy
+
 ## Yet another accounting software
 [![build status](https://gitlab.com/MaralAfris/CashMe/badges/master/build.svg)](https://gitlab.com/MaralAfris/CashMe/commits/master)
 [![coverage report](https://gitlab.com/MaralAfris/CashMe/badges/master/coverage.svg)](https://gitlab.com/MaralAfris/CashMe/commits/master)
@@ -26,9 +27,36 @@ The clients contain:
     - Private Categories
     - Private payees
 
-### Server database filling
-When a client creates a new payee for example and does not want it to be Private
-then the payee is compared to the ones in the database. If it does not exist yet
-then it will be assigned a unique ID which will be available to other clients.
-Next time a client tries to add a payee, it will then find the previous payee
-and match its transactions to it.
+## Requirements
+This software requires:
+docker
+docker-compose
+python3
+
+## Installation
+Just run:
+```
+make install
+```
+
+## Usage
+Run:
+```
+make build
+```
+
+Then go to:
+http://localhost:3000
+
+Or to check out/test the api:
+http://localhost:3000/apidocs/
+
+Run tests:
+```
+make tests
+```
+
+Run linting:
+```
+make lint
+```

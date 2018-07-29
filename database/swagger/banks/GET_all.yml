@@ -1,0 +1,20 @@
+Return all banks information
+---
+tags:
+  - banks
+responses:
+  404:
+    description: No banks found.
+  200:
+    description: The banks information were successfully retrieved
+    schema:
+      example:
+        bank:
+          id: 1
+          name: Intergalatic credit confederation
+          icon: /somewhere/here
+          number: NCC-1701
+          id: 2
+          name: Empire credits
+          icon: /somewhere/there
+          number: Tie X1

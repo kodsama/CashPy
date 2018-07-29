@@ -1,26 +1,51 @@
-# Copyright 2017 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
-image: python:3.5
+#CashPy
+#Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
+
+image: docker:latest
+
+variables:
+  DOCKER_HOST: tcp://docker:2375
+  DOCKER_DRIVER: overlay2
+
+services:
+  - docker:dind
 
 stages:
-- test
-- deploy
+  - build
+  - test
+  - deploy
 
 before_script:
-  - pip3 install -q -r requirements.txt
+  - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
+  - apk add --update python3 py3-pip python3-dev && pip3 install docker-compose
+  - apk add --update make
+  - docker version
+  - docker-compose version
+
+builds:
+  stage: build
+  script:
+    - make build
+    - docker push $CI_REGISTRY_IMAGE/database
+    - docker push $CI_REGISTRY_IMAGE/test_database
 
 tests:
   stage: test
   script:
-    - pip3 list
-    - coverage run -m unittest discover
-    - coverage report -m
-    - coverage html
+    - make test
   artifacts:
     paths:
       - htmlcov/
 
+lints:
+  stage: test
+  script:
+    - make lint
+
 pages:
   stage: deploy
+  before_script:
+    - "true"
   dependencies:
     - tests
   script:
@@ -29,5 +54,4 @@ pages:
     paths:
       - public
     expire_in: 30 days
-  only:
-   - master
+

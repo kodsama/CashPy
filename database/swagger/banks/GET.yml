@@ -1,0 +1,26 @@
+Return a bank information
+---
+tags:
+  - banks
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the bank
+    example: 1
+responses:
+  404:
+    description: Bank not found.
+  200:
+    description: The banks information were successfully retrieved
+    schema:
+      example:
+        bank:
+          id: 1
+          name: Intergalatic credit confederation
+          icon: /somewhere/here
+          number: NCC-1701
+

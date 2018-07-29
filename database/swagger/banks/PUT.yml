@@ -1,0 +1,50 @@
+Update a bank
+---
+tags:
+  - banks
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the bank
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - id
+      properties:
+        name:
+          type: string
+          description: The bank name.
+          default: Intergalatic credit confederation
+        number:
+          type: string
+          description: The bank number
+          default: NCC-1701
+        icon:
+          type: string
+          description: The bank icon path
+          default: /somewhere/there
+      example:
+        name: Intergalatic independent credit confederation
+        icon: /somewhere/there
+        number: NCC-1701 v2.0
+description: The bank information
+responses:
+  200:
+    description: The bank was successfully updated
+    schema:
+      example:
+        bank:
+          name: Intergalatic independent credit confederation
+          icon: /somewhere/there
+          number: NCC-1701 v2.0
+          id: 1
+  404:
+    description: Bank not found.
