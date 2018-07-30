@@ -15,11 +15,11 @@ class BankModel(db.Model, BaseModel):
     name = db.Column(db.String, nullable=False)
     number = db.Column(db.String)
 
-    def __init__(self, name, number=None, icon=None):
+    def __init__(self, **kwargs):
         """ Create a new Bank """
-        self.name = name
-        self.number = number
-        self.icon = icon
+        self.name = kwargs.get('name', None)
+        self.number = kwargs.get('number', None)
+        self.icon = kwargs.get('icon', None)
 
     def __repr__(self):
         return '<Bank {}: name:{}, number:{}, icon:{}>'.format(

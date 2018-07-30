@@ -1,0 +1,19 @@
+Deletes an account information
+---
+tags:
+  - accounts
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the account
+    example: 1
+responses:
+  404:
+    description: Account not found.
+  200:
+    description: Account x deleted
+

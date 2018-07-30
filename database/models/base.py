@@ -4,7 +4,11 @@
 CashPy
 Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
+import logging
 from . import db
+
+
+logger = logging.getLogger(__name__)
 
 
 class BaseModel():
@@ -12,10 +16,23 @@ class BaseModel():
         Based on the models columns """
 
     def save(self):
-        db.session.add(self)
-        db.session.commit()
+        try:
+            db.session.add(self)
+            db.session.commit()
+        except Exception as e:
+            logger.error(e)
+            self.handle_exception()
+            raise
         return self
 
     def delete(self):
-        db.session.delete(self)
-        db.session.commit()
+        try:
+            db.session.delete(self)
+            db.session.commit()
+        except Exception as e:
+            logger.error(e)
+            self.handle_exception()
+            raise
+
+    def handle_exception(name):
+        db.session.flush()
