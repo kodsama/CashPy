@@ -24,28 +24,29 @@ class BankResource(Resource):
     @staticmethod
     @swag_from('../swagger/banks/GET.yml')
     def get(id):
-        """ Return an bank key information based on its id """
+        """ Return a bank key information based on its id """
         logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
         bank = BankRepository.get(id=id)
         if bank:
             result = BankSchema().dump(bank)
             return {'bank': result}, 200
-        return {'message': 'Bank with ID {} not found'.format(id)}, 404
+        return {'message': 'Bank ID {} not found'.format(id)}, 404
 
     @staticmethod
     @parse_params(Argument('name', location='json', required=False),)
     @parse_params(Argument('icon', location='json', required=False),)
     @parse_params(Argument('number', location='json', required=False),)
     @swag_from('../swagger/banks/PUT.yml')
-    def put(id, name, icon, number):
-        """ Update an bank based on the sent information """
+    def put(**kwargs):
+        """ Update a bank based on the sent information """
         logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
         repository = BankRepository()
-        bank = repository.update(id=id, name=name, icon=icon, number=number)
+        data = BankSchema().load(kwargs).data
+        bank = repository.update(**data)
         if bank:
             result = BankSchema().dump(bank)
             return {'message': 'Updated bank', 'bank': result}, 200
-        return {'message': 'Bank with ID {} not found'.format(id)}, 404
+        return {'message': 'Bank ID {} not found'.format(data['id'])}, 404
 
     @staticmethod
     @swag_from('../swagger/banks/DEL.yml')
@@ -57,7 +58,7 @@ class BankResource(Resource):
         if bank:
             result = BankSchema().dump(bank)
             return {'message': 'Deleted bank', 'bank': result}, 202
-        return {'message': 'Bank with ID {} not found'.format(id)}, 404
+        return {'message': 'Bank ID {} not found'.format(id)}, 404
 
 
 class BankListResource(Resource):
@@ -66,7 +67,7 @@ class BankListResource(Resource):
     @staticmethod
     @swag_from('../swagger/banks/GET_all.yml')
     def get():
-        """ Return all bank key information """
+        """ Return all banks key information """
         logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
         bank = BankRepository.get_all()
         if bank:
@@ -79,10 +80,11 @@ class BankListResource(Resource):
     @parse_params(Argument('icon', location='json', required=False),)
     @parse_params(Argument('number', location='json', required=False),)
     @swag_from('../swagger/banks/POST.yml')
-    def post(name, icon, number):
-        """ Create an bank based on the sent information """
+    def post(**kwargs):
+        """ Create a bank based on the sent information """
         logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
-        bank = BankRepository.create(name=name, icon=icon, number=number)
+        data = BankSchema().load(kwargs).data
+        bank = BankRepository.create(**data)
         if bank:
             result = BankSchema().dump(bank)
             return {'message': 'Created bank', 'bank': result}, 201

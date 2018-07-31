@@ -18,6 +18,11 @@ db_server = DatabaseServer().server
 
 class TestBank(unittest.TestCase):
 
+    data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
+    data2 = {'name': 'Test 2', 'icon': 'None', 'number': 'A02', 'id': 2}
+    data1_no_id = {'name': 'Test', 'icon': 'Nope', 'number': 'A01'}
+    data2_no_id = {'name': 'Test 2', 'icon': 'None', 'number': 'A02'}
+
     @classmethod
     def setUpClass(cls):
         cls.client = db_server.test_client()
@@ -31,14 +36,13 @@ class TestBank(unittest.TestCase):
 
     def test_get(self):
         """ The GET on /banks with ID should return a bank """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
-        response = self.client.get('/banks/{}'.format(data1['id']))
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
+        response = self.client.get('/banks/{}'.format(self.data1['id']))
 
         self.assertEqual(response.status_code, 200)
         response_json = json.loads(response.data.decode('utf-8'))
-        self.assertEqual(response_json, {'bank': [data1, {}]})
+        self.assertEqual(response_json, {'bank': [self.data1, {}]})
 
     def test_get_fail(self):
         """ The GET on /banks with invalid should not return a bank """
@@ -46,22 +50,21 @@ class TestBank(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Bank with ID 1 not found'})
+                         {'message': 'Bank ID 1 not found'})
 
     def test_get_all(self):
         """ The GET on /banks without ID should return all banks """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        data2 = {'name': 'Test', 'icon': 'None', 'number': 'A02', 'id': 2}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
-        BankRepository.create(name=data2['name'], icon=data2['icon'],
-                              number=data2['number'])
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
+        BankRepository.create(name=self.data2['name'], icon=self.data2['icon'],
+                              number=self.data2['number'])
         response = self.client.get('/banks')
 
         self.assertEqual(response.status_code, 200)
         response_json = json.loads(response.data.decode('utf-8'))
         print(response_json)
-        self.assertEqual(response_json, {'bank': [[data1, data2], {}]})
+        self.assertEqual(response_json, {'bank': [[self.data1, self.data2],
+                                                  {}]})
 
     def test_get_all_empty(self):
         """ The GET on /banks with empty bank data should return 404 """
@@ -73,8 +76,7 @@ class TestBank(unittest.TestCase):
 
     def test_create(self):
         """ The POST on /banks should create a bank """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        post_data = {i: data1[i] for i in data1 if i != 'id'}
+        post_data = {i: self.data1[i] for i in self.data1 if i != 'id'}
         response = self.client.post(
             '/banks',
             content_type='application/json',
@@ -85,14 +87,14 @@ class TestBank(unittest.TestCase):
         self.assertEqual(response.status_code, 201)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Created bank', 'bank': [data1, {}]})
+                         {'message': 'Created bank', 'bank': [self.data1, {}]})
         self.assertEqual(BankModel.query.count(), 1)
 
         # Verify database info
-        bank = BankRepository.get(id=data1['id'])
-        self.assertEqual(bank.name, data1['name'])
-        self.assertEqual(bank.icon, data1['icon'])
-        self.assertEqual(bank.number, data1['number'])
+        bank = BankRepository.get(id=self.data1['id'])
+        self.assertEqual(bank.name, self.data1['name'])
+        self.assertEqual(bank.icon, self.data1['icon'])
+        self.assertEqual(bank.number, self.data1['number'])
 
     def test_create_fail(self):
         """ The bad POST on /banks should NOT create a bank """
@@ -108,13 +110,12 @@ class TestBank(unittest.TestCase):
 
     def test_update(self):
         """ The PUT on /banks should update an bank's info """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        data2 = {'name': 'Test 2', 'icon': 'None', 'number': 'A02', 'id': 1}
-        put_data = {i: data2[i] for i in data2 if i != 'id'}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
+        put_data = self.data2
+        put_data['id'] = self.data1['id']
         response = self.client.put(
-            '/banks/{}'.format(data2['id']),
+            '/banks/{}'.format(put_data['id']),
             content_type='application/json',
             data=json.dumps(put_data)
         )
@@ -123,72 +124,65 @@ class TestBank(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Updated bank', 'bank': [data2, {}]})
+                         {'message': 'Updated bank', 'bank': [self.data2, {}]})
 
         # Verify database info
-        bank = BankRepository.get(id=data2['id'])
-        self.assertEqual(bank.name, data2['name'])
-        self.assertEqual(bank.icon, data2['icon'])
-        self.assertEqual(bank.number, data2['number'])
+        bank = BankRepository.get(id=self.data2['id'])
+        self.assertEqual(bank.name, self.data2['name'])
+        self.assertEqual(bank.icon, self.data2['icon'])
+        self.assertEqual(bank.number, self.data2['number'])
 
     def test_update_fail(self):
         """ The PUT on /banks with bad ID should not update a bank's info """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        data2 = {'name': 'Test 2', 'icon': 'None', 'number': 'A02', 'id': 1}
-        put_data = {i: data2[i] for i in data2 if i != 'id'}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
         response = self.client.put(
             '/banks/2',
             content_type='application/json',
-            data=json.dumps(put_data)
+            data=json.dumps(self.data2_no_id)
         )
 
         # Verify API return
         self.assertEqual(response.status_code, 404)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Bank with ID 2 not found'})
+                         {'message': 'Bank ID 2 not found'})
 
         # Verify database info
-        bank = BankRepository.get(id=data1['id'])
-        self.assertEqual(bank.name, data1['name'])
-        self.assertEqual(bank.icon, data1['icon'])
-        self.assertEqual(bank.number, data1['number'])
+        bank = BankRepository.get(id=self.data1['id'])
+        self.assertEqual(bank.name, self.data1['name'])
+        self.assertEqual(bank.icon, self.data1['icon'])
+        self.assertEqual(bank.number, self.data1['number'])
 
     def test_delete(self):
         """ The DEL on /banks should delete a bank """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        data2 = {'name': 'Test', 'icon': 'None', 'number': 'A02', 'id': 2}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
-        BankRepository.create(name=data2['name'], icon=data2['icon'],
-                              number=data2['number'])
-        bank = BankRepository.get(id=data1['id'])
-        self.assertEqual(bank.id, data1['id'])
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
+        BankRepository.create(name=self.data2['name'], icon=self.data2['icon'],
+                              number=self.data2['number'])
+        bank = BankRepository.get(id=self.data1['id'])
+        self.assertEqual(bank.id, self.data1['id'])
 
-        response = self.client.delete('/banks/{}'.format(data1['id']))
+        response = self.client.delete('/banks/{}'.format(self.data1['id']))
 
         # Verify API return
         self.assertEqual(response.status_code, 202)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Deleted bank', 'bank': [data1, {}]})
+                         {'message': 'Deleted bank', 'bank': [self.data1, {}]})
 
         # Verify database info
-        bank = BankRepository.get(id=data1['id'])
+        bank = BankRepository.get(id=self.data1['id'])
         self.assertEqual(bank, None)
 
     def test_delete_fail(self):
         """ The DEL on /banks should delete a bank """
-        data1 = {'name': 'Test', 'icon': 'Nope', 'number': 'A01', 'id': 1}
-        data2 = {'name': 'Test', 'icon': 'None', 'number': 'A02', 'id': 2}
-        BankRepository.create(name=data1['name'], icon=data1['icon'],
-                              number=data1['number'])
-        BankRepository.create(name=data2['name'], icon=data2['icon'],
-                              number=data2['number'])
-        bank = BankRepository.get(id=data1['id'])
-        self.assertEqual(bank.id, data1['id'])
+        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+                              number=self.data1['number'])
+        BankRepository.create(name=self.data2['name'], icon=self.data2['icon'],
+                              number=self.data2['number'])
+        bank = BankRepository.get(id=self.data1['id'])
+        self.assertEqual(bank.id, self.data1['id'])
 
         response = self.client.delete('/banks/3')
 
@@ -196,10 +190,14 @@ class TestBank(unittest.TestCase):
         self.assertEqual(response.status_code, 404)
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Bank with ID 3 not found'})
+                         {'message': 'Bank ID 3 not found'})
 
         # Verify database info
-        bank = BankRepository.get(id=data1['id'])
+        bank = BankRepository.get(id=self.data1['id'])
         self.assertNotEqual(bank, None)
-        bank = BankRepository.get(id=data2['id'])
+        bank = BankRepository.get(id=self.data2['id'])
         self.assertNotEqual(bank, None)
+
+    def test_repr(self):
+        """ Verify the repr function of the model works """
+        self.assertIsInstance(str(BankModel(**self.data1_no_id)), str)

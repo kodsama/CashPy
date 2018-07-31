@@ -1,0 +1,80 @@
+Update an account
+---
+tags:
+  - accounts
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the account
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: The account name.
+          default: Saving pennies
+        number:
+          type: string
+          description: X
+          default: NCC-1701
+        contact:
+          type: string
+          description: The account contact
+          default: Joe Doe
+        comment:
+          type: string
+          description: The account comments
+          default: Hidden account for buying candies
+        opened:
+          type: boolean
+          description: The account is opened or not
+          default: true
+        highlighted:
+          type: boolean
+          description: The account is in the favorites or not
+          default: false
+        typ:
+          type: string
+          description: The account type
+          default: Savings
+        bank_id:
+          type: integer
+          description: The bank the account belongs to.
+          default: 1
+      example:
+          name: Saving pennies
+          number: X
+          contact: Joe Doe
+          comment: Hidden account for buying candies
+          opened: True
+          highlighted: False
+          typ: Savings
+          bank_id: 1
+description: The account information
+responses:
+  200:
+    description: The account was successfully created
+    schema:
+      example:
+        account:
+          id: 1
+          name: Saving mattress
+          number: 69
+          contact: Heisenberg
+          comment: Under the mattress in grandma's bedroom
+          opened: True
+          highlighted: False
+          typ: Savings
+          bank_id: 2
+  404:
+    description: Account not found.

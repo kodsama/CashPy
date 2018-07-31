@@ -1,0 +1,20 @@
+Return all accounts information
+---
+tags:
+  - accounts
+responses:
+  404:
+    description: No accounts found.
+  200:
+    description: The accounts information were successfully retrieved
+    schema:
+      example:
+        account:
+          id: 1
+          name: Saving pennies
+          number: X
+          contact: Joe Doe
+          comment: Hidden account for buying candies
+          opened: True
+          highlighted: False
+          bank_id: 1
