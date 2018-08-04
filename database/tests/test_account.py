@@ -53,7 +53,8 @@ class TestBank(unittest.TestCase):
         AccountRepository.create(**self.data1_no_id)
         response = self.client.get('/accounts/{}'.format(self.data1['id']))
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json, {'account': [self.data1, {}]})
 
@@ -61,7 +62,8 @@ class TestBank(unittest.TestCase):
         """ The GET on /accounts with invalid should not return a account """
         # Get unknown account
         response = self.client.get('/accounts/1')
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Account ID 1 not found'})
@@ -73,7 +75,8 @@ class TestBank(unittest.TestCase):
         AccountRepository.create(**self.data2_no_id)
         response = self.client.get('/accounts')
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         print(response_json)
         self.assertEqual(response_json,
@@ -82,7 +85,8 @@ class TestBank(unittest.TestCase):
     def test_get_all_empty(self):
         """ The GET on /accounts with empty account data should return 404 """
         response = self.client.get('/accounts')
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'No accounts found'})
@@ -97,7 +101,8 @@ class TestBank(unittest.TestCase):
             )
 
         # Verify API return
-        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.status_code, 201,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Created account',
@@ -126,7 +131,8 @@ class TestBank(unittest.TestCase):
             )
 
         # Verify API return
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 400,
+                         msg=json.loads(response.data.decode('utf-8')))
 
     def test_update(self):
         """ The PUT on /accounts should update an account's info """
@@ -141,7 +147,8 @@ class TestBank(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Updated account',
@@ -169,7 +176,8 @@ class TestBank(unittest.TestCase):
             content_type='application/json',
             data=json.dumps(self.data2_no_id)
         )
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Account ID 2 not found'})
@@ -218,7 +226,8 @@ class TestBank(unittest.TestCase):
         response = self.client.delete('/accounts/3')
 
         # Verify API return
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Account ID 3 not found'})

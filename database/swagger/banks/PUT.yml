@@ -16,8 +16,7 @@ parameters:
     required: true
     schema:
       type: object
-      required:
-        - id
+      required: true
       properties:
         name:
           type: string

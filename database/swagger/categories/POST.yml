@@ -1,0 +1,42 @@
+Create a category
+---
+tags:
+  - categories
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: The category name.
+          default: Chocolate
+        icon:
+          type: string
+          description: The category icon path
+          default: chocolate.jpg
+        parent_id:
+          type: integer
+          description: The category's parent ID (if sub-category)
+          default: 1
+      example:
+        name: Chocolate
+        icon: chocolate.jpg
+        parent_id: 1
+description: The category information
+responses:
+  200:
+    description: The category was successfully created
+    schema:
+      example:
+        category:
+          id: 1
+          name: Chocolate
+          icon: chocolate.jpg
+          parent_id: 1

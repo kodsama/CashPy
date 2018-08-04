@@ -1,0 +1,19 @@
+Deletes a category information
+---
+tags:
+  - categories
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the category
+    example: 1
+responses:
+  404:
+    description: Category not found.
+  200:
+    description: Category x deleted
+

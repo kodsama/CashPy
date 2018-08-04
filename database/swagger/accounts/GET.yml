@@ -9,7 +9,7 @@ parameters:
     in: path
     type: integer
     required: true
-    description: the id of the bank
+    description: the id of the account
     example: 1
 responses:
   404:
