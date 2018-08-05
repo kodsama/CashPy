@@ -1,0 +1,19 @@
+Deletes a payee information
+---
+tags:
+  - payees
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the payee
+    example: 1
+responses:
+  404:
+    description: Payee not found.
+  200:
+    description: Payee x deleted
+

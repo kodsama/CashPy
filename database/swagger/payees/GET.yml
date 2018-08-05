@@ -1,0 +1,29 @@
+Return a payee information
+---
+tags:
+  - payees
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the payee
+    example: 1
+responses:
+  404:
+    description: Payee not found.
+  200:
+    description: The payees information were successfully retrieved
+    schema:
+      example:
+        payee:
+          id: 1
+          address: Somewhere over the rainbow
+          comment: Can get tons of $$ there
+          email: nothing@rainbow
+          name: Rainbow
+          phone: 00 00 00 000
+          website: rainbow.rainbow
+
