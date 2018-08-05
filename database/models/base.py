@@ -36,3 +36,12 @@ class BaseModel():
 
     def handle_exception(name):
         db.session.flush()
+        logger.debug('Exception handled')
+
+    def to_str(self):
+        """ Returns a string of the model content. """
+        copy = dict(self)
+        for k in copy:
+            if k.startswith('_'):
+                del(copy[k])
+        return '{}:{}'.format(__name__, str(copy))

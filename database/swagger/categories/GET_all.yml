@@ -1,0 +1,16 @@
+Return all categories information
+---
+tags:
+  - categories
+responses:
+  404:
+    description: No categories found.
+  200:
+    description: The categories information were successfully retrieved
+    schema:
+      example:
+        category:
+          id: 1
+          name: Chocolate
+          icon: chocolate.jpg
+          parent_id: 1

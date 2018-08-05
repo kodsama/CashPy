@@ -40,14 +40,16 @@ class TestBank(unittest.TestCase):
                               number=self.data1['number'])
         response = self.client.get('/banks/{}'.format(self.data1['id']))
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json, {'bank': [self.data1, {}]})
 
     def test_get_fail(self):
         """ The GET on /banks with invalid should not return a bank """
         response = self.client.get('/banks/1')
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Bank ID 1 not found'})
@@ -60,7 +62,8 @@ class TestBank(unittest.TestCase):
                               number=self.data2['number'])
         response = self.client.get('/banks')
 
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         print(response_json)
         self.assertEqual(response_json, {'bank': [[self.data1, self.data2],
@@ -69,7 +72,8 @@ class TestBank(unittest.TestCase):
     def test_get_all_empty(self):
         """ The GET on /banks with empty bank data should return 404 """
         response = self.client.get('/banks')
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'No banks found'})
@@ -84,7 +88,8 @@ class TestBank(unittest.TestCase):
             )
 
         # Verify API return
-        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.status_code, 201,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Created bank', 'bank': [self.data1, {}]})
@@ -121,7 +126,8 @@ class TestBank(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.status_code, 200,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Updated bank', 'bank': [self.data2, {}]})
@@ -143,7 +149,8 @@ class TestBank(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Bank ID 2 not found'})
@@ -187,7 +194,8 @@ class TestBank(unittest.TestCase):
         response = self.client.delete('/banks/3')
 
         # Verify API return
-        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.status_code, 404,
+                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Bank ID 3 not found'})

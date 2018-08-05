@@ -1,0 +1,26 @@
+Return a category information
+---
+tags:
+  - categories
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the category
+    example: 1
+responses:
+  404:
+    description: Category not found.
+  200:
+    description: The categories information were successfully retrieved
+    schema:
+      example:
+        category:
+          id: 1
+          name: Chocolate
+          icon: chocolate.jpg
+          parent_id: 1
+
