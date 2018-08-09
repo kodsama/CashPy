@@ -1,0 +1,59 @@
+Create a payee
+---
+tags:
+  - payees
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          description: The payee name.
+          default: Rainbow
+        address:
+          type: string
+          description: Address of the payee
+          default: Somewhere over the rainbow
+        comment:
+          type: string
+          description: Comment on the payee
+          default: None
+        email:
+          type: string
+          description: E-mail the payee
+          default: None
+        phone:
+          type: string
+          description: The payee's phone number
+          default: 00 00 00 000
+        website:
+          type: string
+          description: The payee's website
+          default: None
+      example:
+          address: Nowhere close to the rainbow
+          comment: No money
+          email: nowhere@rainbow
+          name: No Rainbow
+          phone: 00 00 00 000
+          website: rainbow.norainbow
+description: The payee information
+responses:
+  200:
+    description: The payee was successfully created
+    schema:
+      example:
+        payee:
+          address: Nowhere close to the rainbow
+          comment: No money
+          email: nowhere@rainbow
+          name: No Rainbow
+          phone: 00 00 00 000
+          website: rainbow.norainbow

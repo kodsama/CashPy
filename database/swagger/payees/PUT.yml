@@ -1,0 +1,67 @@
+Update a payee
+---
+tags:
+  - payees
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the payee
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The payee name.
+          default: Rainbow
+        address:
+          type: string
+          description: Address of the payee
+          default: Somewhere over the rainbow
+        comment:
+          type: string
+          description: Comment on the payee
+          default: None
+        email:
+          type: string
+          description: E-mail the payee
+          default: None
+        phone:
+          type: string
+          description: The payee's phone number
+          default: 00 00 00 000
+        website:
+          type: string
+          description: The payee's website
+          default: None
+      example:
+          id: 1
+          address: Somewhere over the rainbow
+          comment: Can get tons of $$ there
+          email: nothing@rainbow
+          name: Rainbow
+          phone: 00 00 00 000
+          website: rainbow.rainbow
+description: The payee information
+responses:
+  200:
+    description: The payee was successfully created
+    schema:
+      example:
+        payee:
+          id: 1
+          address: Somewhere over the rainbow
+          comment: Can get tons of $$ there
+          email: nothing@rainbow
+          name: Rainbow
+          phone: 00 00 00 000
+          website: rainbow.rainbow
+  404:
+    description: Payee not found.

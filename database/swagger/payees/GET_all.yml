@@ -1,0 +1,19 @@
+Return all payees information
+---
+tags:
+  - payees
+responses:
+  404:
+    description: No payees found.
+  200:
+    description: The payees information were successfully retrieved
+    schema:
+      example:
+        payee:
+          id: 1
+          address: Somewhere over the rainbow
+          comment: Can get tons of $$ there
+          email: nothing@rainbow
+          name: Rainbow
+          phone: 00 00 00 000
+          website: rainbow.rainbow
