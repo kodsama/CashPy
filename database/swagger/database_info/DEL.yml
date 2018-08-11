@@ -1,0 +1,10 @@
+Deletes a database information
+---
+tags:
+  - info
+responses:
+  404:
+    description: Database information not found.
+  200:
+    description: Database information deleted
+

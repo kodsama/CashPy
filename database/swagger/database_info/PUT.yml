@@ -1,0 +1,41 @@
+Update the database information
+---
+tags:
+  - info
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        decimals:
+          type: integer
+          description: The Number of decimals in values saved.
+          default: 6
+        default_unit:
+          type: int
+          description: Default unit ID
+          default: 1
+        version:
+          type: string
+          description: The database version
+          default: 0.0.1
+      example:
+          decimals: 4
+          default_unit: 2
+          version: 0.0.2
+description: The database information
+responses:
+  200:
+    description: The database information was successfully updated
+    schema:
+      example:
+        information:
+          decimals: 4
+          default_unit: 2
+          version: 0.0.2
+  404:
+    description: Database information not found.
