@@ -1,0 +1,19 @@
+Deletes an unit_owned information
+---
+tags:
+  - units_owned
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the unit_owned
+    example: 1
+responses:
+  404:
+    description: Unit owned not found.
+  200:
+    description: Unit owned x deleted
+

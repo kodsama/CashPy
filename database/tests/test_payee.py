@@ -71,7 +71,6 @@ class TestPayee(unittest.TestCase):
         self.assertEqual(response.status_code, 200,
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
-        print(response_json)
         self.assertEqual(response_json,
                          {'payee': [[self.data1, self.data2], {}]})
 
@@ -90,7 +89,7 @@ class TestPayee(unittest.TestCase):
             '/payees',
             content_type='application/json',
             data=json.dumps(self.data1_no_id)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 201,
@@ -126,8 +125,8 @@ class TestPayee(unittest.TestCase):
     def test_update(self):
         """ The PUT on /payees should update an payee's info """
         PayeeRepository.create(**self.data2_no_id)
-        put_data = self.data2_no_id
-        put_data['id'] = 1
+        put_data = {k: v for k, v in self.data2_no_id.items()}
+        put_data['id'] = self.data1['id']
         response = self.client.put(
             '/payees/{}'.format(put_data['id']),
             content_type='application/json',
@@ -143,7 +142,7 @@ class TestPayee(unittest.TestCase):
                           'payee': [put_data, {}]})
 
         # Verify database info
-        payee = PayeeRepository.get(id=self.data1['id'])
+        payee = PayeeRepository.get(id=put_data['id'])
         self.assertEqual(payee.id, self.data1['id'])
         self.assertEqual(payee.address, self.data2['address'])
         self.assertEqual(payee.comment, self.data2['comment'])

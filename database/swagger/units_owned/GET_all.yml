@@ -1,0 +1,16 @@
+Return all units_owned information
+---
+tags:
+  - units_owned
+responses:
+  404:
+    description: No units owned found.
+  200:
+    description: The units owned information were successfully retrieved
+    schema:
+      example:
+        unit_owned:
+          id: 1
+          amount: 100
+          date: 2000-01-01
+          parent_unit_id: 1

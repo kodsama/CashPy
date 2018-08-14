@@ -1,0 +1,20 @@
+Return all units information
+---
+tags:
+  - units
+responses:
+  404:
+    description: No units found.
+  200:
+    description: The units information were successfully retrieved
+    schema:
+      example:
+        unit:
+          id: 1
+          country: France
+          internet_code: FR_EUR
+          parent_id: None
+          name: Euro
+          source: Goo.gl
+          symbol: €
+          typ: currency

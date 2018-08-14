@@ -1,0 +1,46 @@
+Update an unit value
+---
+tags:
+  - unit_values
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the unit value
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        date:
+          type: date
+          description: The date of the unit value.
+        unit_id:
+          type: integer
+          description: Unit ID of the value we have.
+        value:
+          type: integer
+          description: The unit value at date
+      example:
+        id: 1
+        date: 2002-02-02
+        unit_id: 1
+        value: 2
+description: The unit value information
+responses:
+  200:
+    description: The unit value was successfully created
+    schema:
+      example:
+        unit_value:
+          id: 1
+          date: 2000-01-01
+          unit_id: Unit value ID
+          value: Value of unit at date
+  404:
+    description: Unit Value not found.

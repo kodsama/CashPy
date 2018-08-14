@@ -1,0 +1,41 @@
+Create an unit value
+---
+tags:
+  - unit_values
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - date
+        - value
+        - unit_id
+      properties:
+        date:
+          type: date
+          description: The date of the unit value.
+        unit_id:
+          type: integer
+          description: Unit ID of the value we have.
+        value:
+          type: integer
+          description: The unit value at date
+      example:
+          date: 2001-01-01
+          unit_id: 1
+          value: 1
+description: The unit value information
+responses:
+  200:
+    description: The unit value was successfully created
+    schema:
+      example:
+        unit_value:
+          id: 1
+          date: 2001-01-01
+          unit_id: 1
+          value: 1

@@ -78,7 +78,6 @@ class TestAccount(unittest.TestCase):
         self.assertEqual(response.status_code, 200,
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
-        print(response_json)
         self.assertEqual(response_json,
                          {'account': [[self.data1, self.data2], {}]})
 
@@ -98,7 +97,7 @@ class TestAccount(unittest.TestCase):
             '/accounts',
             content_type='application/json',
             data=json.dumps(self.data1_no_id)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 201,
@@ -128,7 +127,7 @@ class TestAccount(unittest.TestCase):
             '/accounts',
             content_type='application/json',
             data=json.dumps(post_data)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 400,
@@ -138,8 +137,8 @@ class TestAccount(unittest.TestCase):
         """ The PUT on /accounts should update an account's info """
         BankRepository.create(**self.bank_data1_no_id)
         AccountRepository.create(**self.data2_no_id)
-        put_data = self.data2_no_id
-        put_data['id'] = 1
+        put_data = {k: v for k, v in self.data2_no_id.items()}
+        put_data['id'] = self.data1['id']
         response = self.client.put(
             '/accounts/{}'.format(put_data['id']),
             content_type='application/json',

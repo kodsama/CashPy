@@ -1,0 +1,16 @@
+Return all unit values information
+---
+tags:
+  - unit_values
+responses:
+  404:
+    description: No unit values found.
+  200:
+    description: The unit values information were successfully retrieved
+    schema:
+      example:
+        unit_value:
+          id: 1
+          date: 2000-01-01
+          unit_id: Unit value ID
+          value: Value of unit at date
