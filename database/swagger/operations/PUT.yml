@@ -1,0 +1,74 @@
+Update an operation
+---
+tags:
+  - operations
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the operation
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        account_id:
+          type: integer
+          description: The account ID the operation belongs to.
+          default: 0
+        category_id:
+          type: integer
+          description: The category ID the operation belongs to.
+          default: 0
+        comment:
+          type: string
+          description: The operation comments
+          default: None
+        date:
+          type: string
+          description: The operation's date in datetime format
+          default: None
+        parent_id:
+          type: integer
+          description: The Operation parent ID the operation belongs to.
+          default: None
+        payee_id:
+          type: integer
+          description: The Payee ID the operation belongs to.
+          default: 0
+        validated:
+          type: boolean
+          description: The operation is validated or not
+          default: false
+      example:
+          account_id: 2
+          amount: 20
+          category_id: 2
+          comment: Still nothing to say here
+          parent_id: 1
+          payee_id: 2
+          date: 2002-02-02
+          validated: True
+description: The operation information
+responses:
+  200:
+    description: The operation was successfully created
+    schema:
+      example:
+        operation:
+          id: 1
+          account_id: 2
+          amount: 20
+          category_id: 2
+          comment: Still nothing to say here
+          parent_id: 1
+          payee_id: 2
+          date: 2002-02-02
+          validated: True
+  404:
+    description: Operation not found.

@@ -1,0 +1,69 @@
+Create an operation
+---
+tags:
+  - operations
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        account_id:
+          type: integer
+          description: The account ID the operation belongs to.
+          default: 0
+        category_id:
+          type: integer
+          description: The category ID the operation belongs to.
+          default: 0
+        comment:
+          type: string
+          description: The operation comments
+          default: None
+        date:
+          type: string
+          description: The operation's date in datetime format
+          default: None
+        parent_id:
+          type: integer
+          description: The Operation parent ID the operation belongs to.
+          default: None
+        payee_id:
+          type: integer
+          description: The Payee ID the operation belongs to.
+          default: 0
+        validated:
+          type: boolean
+          description: The operation is validated or not
+          default: false
+      example:
+          id: 1
+          account_id: 1
+          amount: 10
+          category_id: 1
+          comment: Nothing to say here
+          parent_id: None
+          payee_id: 1
+          date: 2000-01-01
+          validated: False
+description: The operation information
+responses:
+  200:
+    description: The operation was successfully created
+    schema:
+      example:
+        operation:
+          id: 1
+          account_id: 1
+          amount: 10
+          category_id: 1
+          comment: Nothing to say here
+          parent_id: None
+          payee_id: 1
+          date: 2000-01-01
+          validated: False

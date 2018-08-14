@@ -16,7 +16,7 @@ from server import DatabaseServer
 db_server = DatabaseServer().server
 
 
-class TestBank(unittest.TestCase):
+class TestAccount(unittest.TestCase):
 
     bank_data1_no_id = {'name': 'Test', 'icon': 'Nope', 'number': 'A01'}
     data1 = {'id': 1, 'bank_id': 1, 'comment': 'A comment',
