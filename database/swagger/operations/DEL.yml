@@ -1,0 +1,19 @@
+Deletes an operation information
+---
+tags:
+  - operations
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the operation
+    example: 1
+responses:
+  404:
+    description: Operation not found.
+  200:
+    description: Operation x deleted
+

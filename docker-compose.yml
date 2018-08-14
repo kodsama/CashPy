@@ -57,7 +57,7 @@ services:
   testdb:
     image: postgres:latest
     volumes:
-      - postgresql_test_data:/var/lib/postgresql/data
+      - postgresql_test_data
     networks:
       - dbnet
     ports:
