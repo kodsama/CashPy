@@ -121,7 +121,7 @@ class TestOperation(unittest.TestCase):
             '/operations',
             content_type='application/json',
             data=json.dumps(self.data1_no_id)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 201,
@@ -161,8 +161,8 @@ class TestOperation(unittest.TestCase):
     def test_update(self):
         """ PUT on /operations should update an operation's info """
         OperationRepository.create(**self.data2_no_id)
-        put_data = self.data2_no_id
-        put_data['id'] = 1
+        put_data = {k: v for k, v in self.data2_no_id.items()}
+        put_data['id'] = self.data1['id']
         response = self.client.put(
             '/operations/{}'.format(put_data['id']),
             content_type='application/json',

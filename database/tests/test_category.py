@@ -68,7 +68,6 @@ class TestCategory(unittest.TestCase):
         self.assertEqual(response.status_code, 200,
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
-        print(response_json)
         self.assertEqual(response_json,
                          {'category': [[self.data1, self.data2], {}]})
 
@@ -87,7 +86,7 @@ class TestCategory(unittest.TestCase):
             '/categories',
             content_type='application/json',
             data=json.dumps(self.data1_no_id)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 201,
@@ -111,7 +110,7 @@ class TestCategory(unittest.TestCase):
             '/categories',
             content_type='application/json',
             data=json.dumps(post_data)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 400)
@@ -121,7 +120,7 @@ class TestCategory(unittest.TestCase):
         CategoryRepository.create(name=self.data1['name'],
                                   icon=self.data1['icon'],
                                   parent_id=self.data1['parent_id'])
-        put_data = self.data2
+        put_data = {k: v for k, v in self.data2_no_id.items()}
         put_data['id'] = self.data1['id']
         response = self.client.put(
             '/categories/{}'.format(put_data['id']),
@@ -135,10 +134,11 @@ class TestCategory(unittest.TestCase):
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
                          {'message': 'Updated category',
-                          'category': [self.data2, {}]})
+                          'category': [put_data, {}]})
 
         # Verify database info
-        category = CategoryRepository.get(id=self.data2['id'])
+        category = CategoryRepository.get(id=put_data['id'])
+        self.assertEqual(category.id, self.data1['id'])
         self.assertEqual(category.name, self.data2['name'])
         self.assertEqual(category.icon, self.data2['icon'])
         self.assertEqual(category.parent_id, self.data2['parent_id'])
@@ -149,7 +149,7 @@ class TestCategory(unittest.TestCase):
                                   icon=self.data1['icon'],
                                   parent_id=self.data1['parent_id'])
         response = self.client.put(
-            '/categories/2',
+            '/categories/{}'.format(self.data2['id']),
             content_type='application/json',
             data=json.dumps(self.data2_no_id)
         )

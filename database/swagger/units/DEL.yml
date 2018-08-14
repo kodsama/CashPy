@@ -1,0 +1,19 @@
+Deletes an unit information
+---
+tags:
+  - units
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the unit
+    example: 1
+responses:
+  404:
+    description: Unit not found.
+  200:
+    description: Unit x deleted
+

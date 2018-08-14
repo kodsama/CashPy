@@ -4,3 +4,6 @@ from .categories import CategoryRepository
 from .database_info import InfoRepository
 from .operations import OperationRepository
 from .payees import PayeeRepository
+from .units import UnitRepository
+from .units_owned import UnitOwnedRepository
+from .units_values import UnitValueRepository

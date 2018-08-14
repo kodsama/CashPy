@@ -1,0 +1,40 @@
+Create an unit owned
+---
+tags:
+  - units_owned
+consumes:
+  - application/json
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - name
+      properties:
+        amount:
+          type: integer
+          description: The amount of unit owned.
+        date:
+          type: date
+          description: The date of the amount owned.
+        parent_unit_id:
+          type: integer
+          description: The unit ID of the amount owned.
+          default: Joe Doe
+      example:
+        amount: 100
+        date: 2000-01-01
+        parent_unit_id: 1
+description: The unit owned information
+responses:
+  200:
+    description: The unit owned was successfully created
+    schema:
+      example:
+        unit_owned:
+          id: 1
+          amount: 100
+          date: 2000-01-01
+          parent_unit_id: 1

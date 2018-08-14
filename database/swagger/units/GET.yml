@@ -1,0 +1,30 @@
+Return an unit information
+---
+tags:
+  - units
+consumes:
+  - integer
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the unit
+    example: 1
+responses:
+  404:
+    description: Unit not found.
+  200:
+    description: The units information were successfully retrieved
+    schema:
+      example:
+        unit:
+          id: 1
+          country: France
+          internet_code: FR_EUR
+          parent_id: None
+          name: Euro
+          source: Goo.gl
+          symbol: €
+          typ: currency
+

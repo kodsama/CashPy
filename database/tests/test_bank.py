@@ -56,18 +56,19 @@ class TestBank(unittest.TestCase):
 
     def test_get_all(self):
         """ The GET on /banks without ID should return all banks """
-        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+        BankRepository.create(name=self.data1['name'],
+                              icon=self.data1['icon'],
                               number=self.data1['number'])
-        BankRepository.create(name=self.data2['name'], icon=self.data2['icon'],
+        BankRepository.create(name=self.data2['name'],
+                              icon=self.data2['icon'],
                               number=self.data2['number'])
         response = self.client.get('/banks')
 
         self.assertEqual(response.status_code, 200,
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
-        print(response_json)
-        self.assertEqual(response_json, {'bank': [[self.data1, self.data2],
-                                                  {}]})
+        self.assertEqual(response_json,
+                         {'bank': [[self.data1, self.data2], {}]})
 
     def test_get_all_empty(self):
         """ The GET on /banks with empty bank data should return 404 """
@@ -85,14 +86,15 @@ class TestBank(unittest.TestCase):
             '/banks',
             content_type='application/json',
             data=json.dumps(post_data)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 201,
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Created bank', 'bank': [self.data1, {}]})
+                         {'message': 'Created bank',
+                          'bank': [self.data1, {}]})
         self.assertEqual(BankModel.query.count(), 1)
 
         # Verify database info
@@ -108,16 +110,17 @@ class TestBank(unittest.TestCase):
             '/banks',
             content_type='application/json',
             data=json.dumps(post_data)
-            )
+        )
 
         # Verify API return
         self.assertEqual(response.status_code, 400)
 
     def test_update(self):
         """ The PUT on /banks should update an bank's info """
-        BankRepository.create(name=self.data1['name'], icon=self.data1['icon'],
+        BankRepository.create(name=self.data1['name'],
+                              icon=self.data1['icon'],
                               number=self.data1['number'])
-        put_data = self.data2
+        put_data = {k: v for k, v in self.data2_no_id.items()}
         put_data['id'] = self.data1['id']
         response = self.client.put(
             '/banks/{}'.format(put_data['id']),
@@ -130,10 +133,11 @@ class TestBank(unittest.TestCase):
                          msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
         self.assertEqual(response_json,
-                         {'message': 'Updated bank', 'bank': [self.data2, {}]})
+                         {'message': 'Updated bank',
+                          'bank': [put_data, {}]})
 
         # Verify database info
-        bank = BankRepository.get(id=self.data2['id'])
+        bank = BankRepository.get(id=put_data['id'])
         self.assertEqual(bank.name, self.data2['name'])
         self.assertEqual(bank.icon, self.data2['icon'])
         self.assertEqual(bank.number, self.data2['number'])

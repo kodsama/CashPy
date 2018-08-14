@@ -5,7 +5,7 @@ CashPy
 Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
 from marshmallow import Schema, fields, post_load
-from datetime import date
+from datetime import datetime, date
 
 
 class OperationSchema(Schema):
@@ -24,5 +24,5 @@ class OperationSchema(Schema):
     @post_load
     def date_to_str(self, data):
         """ Workaround because load does not interpret dates correctly """
-        if 'date' in data and isinstance(data['date'], date):
+        if 'date' in data and isinstance(data['date'], (datetime, date)):
             data['date'] = data['date'].strftime('%Y-%m-%d')

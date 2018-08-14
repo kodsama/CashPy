@@ -1,0 +1,70 @@
+Update an unit
+---
+tags:
+  - units
+consumes:
+  - application/json
+parameters:
+  - name: id
+    in: path
+    type: integer
+    required: true
+    description: the id of the unit
+    example: 1
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      properties:
+        country:
+          type: string
+          description: The unit country.
+        internet_code:
+          type: string
+          description: Unit internet source code
+        parent_id:
+          type: integer
+          description: The unit parent ID (which one it is based on)
+          default: Joe Doe
+        name:
+          type: string
+          description: The unit's name
+        source:
+          type: string
+          description: The unit retrieval source
+        symbol:
+          type: string
+          description: The unit symbol
+        typ:
+          type: string
+          description: The unit type
+        bank_id:
+          type: integer
+          description: The bank the unit belongs to.
+          default: 1
+      example:
+        country: USA
+        internet_code: US_USD
+        parent_id: None
+        name: Dollar
+        source: Ya.hoo
+        symbol: $
+        typ: currency
+description: The unit information
+responses:
+  200:
+    description: The unit was successfully created
+    schema:
+      example:
+        unit:
+          id: 1
+          country: USA
+          internet_code: US_USD
+          parent_id: None
+          name: Dollar
+          source: Ya.hoo
+          symbol: $
+          typ: currency
+  404:
+    description: Unit not found.
