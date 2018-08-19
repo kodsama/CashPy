@@ -30,6 +30,13 @@ class OperationRepository:
         logger.debug('Get all, got:%s', operations)
         return operations
 
+    @staticmethod
+    def query(**kwargs):
+        """ Query an operation """
+        operation = OperationModel.query.filter_by(**kwargs).all()
+        logger.debug('Filter %s: found:%s', kwargs, operation)
+        return operation
+
     def update(self, **kwargs):
         """ Update an operation """
         data = OperationSchema().load(kwargs).data

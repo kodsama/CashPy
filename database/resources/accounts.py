@@ -6,6 +6,7 @@ Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
 import logging
 from flasgger import swag_from
+from urllib import parse
 from flask_restful import Resource
 from flask_restful.reqparse import Argument
 from flask import request as req
@@ -29,6 +30,7 @@ class AccountResource(Resource):
         try:
             account = AccountRepository.get(id=id)
         except Exception as e:
+            logger.error(e)
             return {'error': '{}'.format(e)}, 409
         if account:
             result = AccountSchema().dump(account)
@@ -53,6 +55,7 @@ class AccountResource(Resource):
         try:
             account = repository.update(**data)
         except Exception as e:
+            logger.error(e)
             return {'error': '{}'.format(e)}, 409
         if account:
             result = AccountSchema().dump(account)
@@ -68,11 +71,35 @@ class AccountResource(Resource):
         try:
             account = repository.delete(id=id)
         except Exception as e:
+            logger.error(e)
             return {'error': '{}'.format(e)}, 409
         if account:
             result = AccountSchema().dump(account)
             return {'message': 'Deleted account', 'account': result}, 202
         return {'message': 'Account ID {} not found'.format(id)}, 404
+
+
+class AccountQueryResource(Resource):
+    """ Verbs relative to the accounts """
+
+    @staticmethod
+    @swag_from('../swagger/accounts/GET_query.yml')
+    def get(query):
+        """ Handle complex queries """
+        logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
+        query = dict(parse.parse_qsl(parse.urlsplit(req.url).query))
+        logger.debug('Get query: {}'.format(query))
+        try:
+            account = AccountRepository.query(**query)
+        except Exception as e:
+            logger.error(e)
+            return {'error': '{}'.format(e)}, 409
+        if account:
+            result = AccountSchema(many=True).dump(account)
+            logger.debug('Get query returns: {}({})'.format(account, result))
+            return {'account': result}, 200
+        logger.debug('Get query returns: {}'.format(account))
+        return {'message': 'No account corresponds to {}'.format(query)}, 404
 
 
 class AccountListResource(Resource):
@@ -86,6 +113,7 @@ class AccountListResource(Resource):
         try:
             account = AccountRepository.get_all()
         except Exception as e:
+            logger.error(e)
             return {'error': '{}'.format(e)}, 409
         if account:
             result = AccountSchema(many=True).dump(account)
@@ -109,6 +137,7 @@ class AccountListResource(Resource):
         try:
             account = AccountRepository.create(**data)
         except Exception as e:
+            logger.error(e)
             return {'error': '{}'.format(e)}, 409
         if account:
             result = AccountSchema().dump(account)

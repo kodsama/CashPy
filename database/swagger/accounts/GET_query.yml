@@ -1,0 +1,37 @@
+Return an account information
+---
+tags:
+  - accounts
+parameters:
+  - name: name
+    in: query
+    type: string
+    example: John Doe
+  - name: number
+    in: query
+    type: string
+    example: X
+  - name: opened
+    in: query
+    type: boolean
+    example: False
+  - name: highlighted
+    in: query
+    type: boolean
+    example: False
+responses:
+  404:
+    description: No accounts found.
+  200:
+    description: The accounts information were successfully retrieved
+    schema:
+      example:
+        account:
+          id: 1
+          name: Saving pennies
+          number: X
+          contact: Joe Doe
+          comment: Hidden account for buying candies
+          opened: True
+          highlighted: False
+          bank_id: 1

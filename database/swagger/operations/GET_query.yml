@@ -1,0 +1,55 @@
+Return an operation information
+---
+tags:
+  - operations
+parameters:
+  - name: account_id
+    type: integer
+    in: query
+    example: 1
+  - name: amount
+    type: integer
+    in: query
+    example: 10
+  - name: category_id
+    type: integer
+    in: query
+    example: 1
+  - name: comment
+    type: string
+    in: query
+    example: Nothing
+  - name: date
+    type: string
+    in: query
+    example: 2018-01-01
+  - name: parent_id
+    type: integer
+    in: query
+    example: 1
+  - name: payee_id
+    type: integer
+    in: query
+    example: 1
+  - name: validated
+    type: boolean
+    in: query
+    example: false
+responses:
+  404:
+    in: Operation not found.
+  200:
+    in: The operations information were successfully retrieved
+    schema:
+      example:
+        operation:
+          id: 1
+          account_id: 1
+          amount: 10
+          category_id: 1
+          comment: Nothing to say here
+          parent_id: None
+          payee_id: 1
+          date: 2000-01-01
+          validated: False
+

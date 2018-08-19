@@ -6,6 +6,7 @@ Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
 import logging
 from flasgger import swag_from
+from urllib import parse
 from flask_restful import Resource
 from flask_restful.reqparse import Argument
 from flask import request as req
@@ -72,6 +73,29 @@ class OperationResource(Resource):
         if operation:
             result = OperationSchema().dump(operation)
             return {'message': 'Deleted operation', 'operation': result}, 202
+        return {'message': 'Operation ID {} not found'.format(id)}, 404
+
+
+class OperationQueryResource(Resource):
+    """ Verbs relative to the operations """
+
+    @staticmethod
+    @swag_from('../swagger/operations/GET_query.yml')
+    def get(query):
+        """ Return an operation key information based on its id """
+        logger.debug('Recv %s:%s from %s', req.url, req.data, req.remote_addr)
+        query = dict(parse.parse_qsl(parse.urlsplit(req.url).query))
+        logger.debug('Get query: {}'.format(query))
+        try:
+            operation = OperationRepository.query(**query)
+        except Exception as e:
+            logger.error(e)
+            return {'error': '{}'.format(e)}, 409
+        if operation:
+            result = OperationSchema().dump(operation)
+            logger.debug('Get query returns: {}({})'.format(operation, result))
+            return {'operation': result}, 200
+        logger.debug('Get query returns: {}'.format(operation))
         return {'message': 'Operation ID {} not found'.format(id)}, 404
 
 

@@ -30,6 +30,13 @@ class AccountRepository:
         logger.debug('Get all, got:%s', accounts)
         return accounts
 
+    @staticmethod
+    def query(**kwargs):
+        """ Query an account """
+        account = AccountModel.query.filter_by(**kwargs).all()
+        logger.debug('Filter %s: found:%s', kwargs, account)
+        return account
+
     def update(self, **kwargs):
         """ Update an account """
         data = AccountSchema().load(kwargs).data
