@@ -4,7 +4,7 @@
 CashPy
 Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
-from marshmallow import Schema, fields, post_load
+from marshmallow import Schema, fields, pre_load, post_load
 from datetime import datetime, date
 
 
@@ -15,6 +15,7 @@ class UnitValueSchema(Schema):
     unit_id = fields.Int(nullable=False)
     value = fields.Int(nullable=False)
 
+    @pre_load
     @post_load
     def datetime_to_str(self, data):
         """ Workaround because load does not interpret dates correctly """

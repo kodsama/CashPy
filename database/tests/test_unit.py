@@ -19,16 +19,16 @@ db_server = DatabaseServer().server
 class TestUnit(unittest.TestCase):
 
     data1 = {'id': 1, 'country': 'country A', 'internet_code': 'code A',
-             'parent_id': 1, 'name': 'Test 1',
+             'parent_id': None, 'name': 'Test 1',
              'source': 'Nowhere', 'symbol': 'X', 'typ': 'A'}
     data2 = {'id': 2, 'country': 'country B', 'internet_code': 'code B',
-             'parent_id': 1, 'name': 'Test 2',
+             'parent_id': None, 'name': 'Test 2',
              'source': 'Somewhere', 'symbol': 'Y', 'typ': 'B'}
     data1_no_id = {'country': 'country A', 'internet_code': 'code A',
-                   'parent_id': 1, 'name': 'Test 1',
+                   'parent_id': None, 'name': 'Test 1',
                    'source': 'Nowhere', 'symbol': 'X', 'typ': 'A'}
     data2_no_id = {'country': 'country B', 'internet_code': 'code B',
-                   'parent_id': 1, 'name': 'Test 2',
+                   'parent_id': None, 'name': 'Test 2',
                    'source': 'Somewhere', 'symbol': 'Y', 'typ': 'B'}
 
     @classmethod

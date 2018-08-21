@@ -14,6 +14,8 @@ class CategoryModel(db.Model, BaseModel):
     name = db.Column(db.String, nullable=False)
     icon = db.Column(db.String)
     parent_id = db.Column(db.Integer, db.ForeignKey('category_model.id'))
+    parent = db.relationship('CategoryModel',
+                             remote_side=[id], post_update=True)
 
     def __init__(self, **kwargs):
         """ Create a new Category """

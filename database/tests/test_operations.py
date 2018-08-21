@@ -36,19 +36,19 @@ class TestOperation(unittest.TestCase):
 
     data1 = {'id': 1, 'account_id': 1, 'amount': 10,
              'category_id': 1, 'comment': 'Nowhere',
-             'date': '2001-01-01', 'parent_id': 1, 'payee_id': 1,
+             'date': '2001-01-01', 'parent_id': None, 'payee_id': 1,
              'validated': True}
     data2 = {'id': 2, 'account_id': 2, 'amount': 20,
              'category_id': 2, 'comment': 'Somewhere',
-             'date': '2002-02-02', 'parent_id': 1, 'payee_id': 2,
+             'date': '2002-02-02', 'parent_id': None, 'payee_id': 2,
              'validated': False}
     data1_no_id = {'account_id': 1, 'amount': 10,
                    'category_id': 1, 'comment': 'Nowhere',
-                   'date': '2001-01-01', 'parent_id': 1,
+                   'date': '2001-01-01', 'parent_id': None,
                    'payee_id': 1, 'validated': True}
     data2_no_id = {'account_id': 2, 'amount': 20,
                    'category_id': 2, 'comment': 'Somewhere',
-                   'date': '2002-02-02', 'parent_id': 1,
+                   'date': '2002-02-02', 'parent_id': None,
                    'payee_id': 2, 'validated': False}
 
     @classmethod
@@ -75,9 +75,8 @@ class TestOperation(unittest.TestCase):
         OperationRepository.create(**self.data1_no_id)
         response = self.client.get('/operations/{}'.format(self.data1['id']))
 
-        self.assertEqual(response.status_code, 200,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 200, response_json)
         self.assertEqual(response_json, {'operation': [self.data1, {}]})
 
     def test_get_fail(self):
@@ -86,9 +85,8 @@ class TestOperation(unittest.TestCase):
         """
         # Get unknown operation
         response = self.client.get('/operations/1')
-        self.assertEqual(response.status_code, 404,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 404, response_json)
         self.assertEqual(response_json,
                          {'message': 'Operation ID 1 not found'})
 
@@ -98,9 +96,8 @@ class TestOperation(unittest.TestCase):
         OperationRepository.create(**self.data2_no_id)
         response = self.client.get('/operations')
 
-        self.assertEqual(response.status_code, 200,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 200, response_json)
         print(response_json)
         self.assertEqual(response_json,
                          {'operation': [[self.data1, self.data2], {}]})
@@ -108,9 +105,8 @@ class TestOperation(unittest.TestCase):
     def test_get_all_empty(self):
         """ GET on /operations with no operation data should return 404 """
         response = self.client.get('/operations')
-        self.assertEqual(response.status_code, 404,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 404, response_json)
         self.assertEqual(response_json,
                          {'message': 'No operations found'})
 
@@ -124,9 +120,8 @@ class TestOperation(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 201,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 201, response_json)
         self.assertEqual(response_json,
                          {'message': 'Created operation',
                           'operation': [self.data1, {}]})
@@ -155,8 +150,8 @@ class TestOperation(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 400,
-                         msg=json.loads(response.data.decode('utf-8')))
+        response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 400, response_json)
 
     def test_update(self):
         """ PUT on /operations should update an operation's info """
@@ -170,9 +165,8 @@ class TestOperation(unittest.TestCase):
         )
 
         # Verify API return
-        self.assertEqual(response.status_code, 200,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 200, response_json)
         self.assertEqual(response_json,
                          {'message': 'Updated operation',
                           'operation': [put_data, {}]})
@@ -200,9 +194,8 @@ class TestOperation(unittest.TestCase):
             content_type='application/json',
             data=json.dumps(self.data2_no_id)
         )
-        self.assertEqual(response.status_code, 404,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 404, response_json)
         self.assertEqual(response_json,
                          {'message': 'Operation ID 2 not found'})
 
@@ -229,8 +222,8 @@ class TestOperation(unittest.TestCase):
                                       self.data1['id']))
 
         # Verify API return
-        self.assertEqual(response.status_code, 202)
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 202, response_json)
         self.assertEqual(response_json,
                          {'message': 'Deleted operation',
                           'operation': [self.data1, {}]})
@@ -249,9 +242,8 @@ class TestOperation(unittest.TestCase):
         response = self.client.delete('/operations/3')
 
         # Verify API return
-        self.assertEqual(response.status_code, 404,
-                         msg=json.loads(response.data.decode('utf-8')))
         response_json = json.loads(response.data.decode('utf-8'))
+        self.assertEqual(response.status_code, 404, response_json)
         self.assertEqual(response_json,
                          {'message': 'Operation ID 3 not found'})
 

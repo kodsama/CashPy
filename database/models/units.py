@@ -14,6 +14,8 @@ class UnitModel(db.Model, BaseModel):
     country = db.Column(db.String)
     internet_code = db.Column(db.String)
     parent_id = db.Column(db.Integer, db.ForeignKey('unit_model.id'))
+    parent = db.relationship('UnitModel',
+                             remote_side=[id], post_update=True)
     name = db.Column(db.String, nullable=False)
     source = db.Column(db.String)
     symbol = db.Column(db.String, nullable=False)

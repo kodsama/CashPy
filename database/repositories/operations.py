@@ -48,6 +48,7 @@ class OperationRepository:
         """ Create an operation """
         data = OperationSchema().load(kwargs).data
         logger.debug('create: %s', data)
+        print('>>>>>>>> Create {} ({})'.format(data, kwargs))
         operation = OperationModel(**data)
         return operation.save()
 

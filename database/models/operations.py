@@ -24,6 +24,8 @@ class OperationModel(db.Model, BaseModel):
     comment = db.Column(db.String)
     date = db.Column(db.Date, nullable=False)
     parent_id = db.Column(db.Integer, db.ForeignKey('operation_model.id'))
+    parent = db.relationship('OperationModel',
+                             remote_side=[id], post_update=True)
     payee_id = db.Column(db.Integer, db.ForeignKey('payee_model.id'))
     payee = db.relationship(PayeeModel)
     validated = db.Column(db.Boolean, nullable=False)

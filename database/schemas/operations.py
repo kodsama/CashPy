@@ -4,7 +4,7 @@
 CashPy
 Copyright 2018 Alexandre Martins (a.k.a Maral Afris). All rights reserved.
 """
-from marshmallow import Schema, fields, post_load
+from marshmallow import Schema, fields, pre_load, post_load
 from datetime import datetime, date
 
 
@@ -21,6 +21,7 @@ class OperationSchema(Schema):
     payee_id = fields.Int(nullable=False)
     validated = fields.Bool(nullable=False)
 
+    @pre_load
     @post_load
     def date_to_str(self, data):
         """ Workaround because load does not interpret dates correctly """
