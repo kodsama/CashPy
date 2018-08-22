@@ -78,20 +78,26 @@ class DatabaseServer():
 
     def connect(self, sleep=1, attempt=10):
         ''' Connect to the database '''
-        for i in range(1, attempt+1):
+        for i in range(1, attempt + 1):
             try:
                 self.db.create_all()
             except OperationalError:
-                print('DB connect fail {} (try {}).'.format(self.db_uri, i))
+                self.logger.warwning('DB connect to %s FAIL (try %d).',
+                                     self.db_uri, i)
                 time.sleep(sleep)
             else:
                 self.db_connected = True
                 break
+        if self.db_connected:
+            self.logger.info('DB connected: %s', self.db_uri)
+            return
+        self.logger.error('DB %s NOT CONNECTED (%d tries): %s', self.db_uri, i)
 
     def config_blueprints(self):
         ''' Setup blueprints '''
         for blueprint in vars(routes).values():
             if isinstance(blueprint, Blueprint):
+                self.logger.debug('Add blueprint: %s', blueprint)
                 self.server.register_blueprint(
                     blueprint,
                     url_prefix=config.APPLICATION_ROOT
@@ -103,13 +109,15 @@ class DatabaseServer():
         try:
             self.server.run(host=self.server_host, port=self.server_port)
         except Exception as e:
+            self.logger.error(e)
             self.running = False
             raise e
 
     def stop(self):
         try:
             func = request.environ.get('werkzeug.server.shutdown')
-        except RuntimeError:
+        except RuntimeError as e:
+            self.logger.debug('Got runtime error while stopping: %s', e)
             pass    # No server running
         else:
             if func is not None:
