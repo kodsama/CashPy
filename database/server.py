@@ -97,7 +97,7 @@ class DatabaseServer():
         ''' Setup blueprints '''
         for blueprint in vars(routes).values():
             if isinstance(blueprint, Blueprint):
-                self.logger.debug('Add blueprint: %s', blueprint)
+                self.logger.debug('Add blueprint: %s', blueprint.name)
                 self.server.register_blueprint(
                     blueprint,
                     url_prefix=config.APPLICATION_ROOT
